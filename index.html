@@ -57,6 +57,13 @@ h1{font-size:clamp(24px,8vw,42px);white-space:nowrap;text-align:center;margin:10
 .bestline{text-align:center;color:#8f89a8;font-size:12px;margin:0;line-height:1.3}
 .streak-banner{text-align:center;font-weight:800;height:48px;display:flex;align-items:center;justify-content:center;margin:2px 0 8px}
 .msg .streak-banner{display:block;height:auto;margin-top:6px}
+.streak-inline{font-weight:800}
+.streak-inline.sb1{color:#a49bc4;font-size:19px}
+.streak-inline.sb2{color:#7fd4ff;font-size:22px}
+.streak-inline.sb3{color:#ffe14d;font-size:25px;text-shadow:0 0 8px rgba(255,225,77,.45)}
+.streak-inline.sb4{color:#ff9f43;font-size:28px;text-shadow:0 0 10px rgba(255,159,67,.65)}
+.streak-inline.sb5{display:inline-block;font-size:32px;font-weight:900;background:linear-gradient(90deg,#ff5da2,#ffb347);-webkit-background-clip:text;background-clip:text;color:transparent;animation:sbpulse .7s ease-in-out infinite alternate}
+.streak-inline.sb6{display:inline-block;font-size:34px;font-weight:900;background:linear-gradient(90deg,#ff004c,#ff8a00,#ffee00,#38ff6c,#00c2ff,#b26bff,#ff004c);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sbpulse .7s ease-in-out infinite alternate,sbrainbow 2.2s linear infinite}
 .streak-banner.sb1{color:#a49bc4;font-size:19px}
 .streak-banner.sb2{color:#7fd4ff;font-size:22px}
 .streak-banner.sb3{color:#ffe14d;font-size:25px;text-shadow:0 0 8px rgba(255,225,77,.45)}
@@ -190,7 +197,7 @@ function answer(idx){
     $('nextBtn').classList.remove('hidden');
   }else{
     (idx===0?$('cardA'):$('cardB')).classList.add('wrong');
-    $('msg').innerHTML='💥 ゲームオーバー…<br>正解は '+other.name+'（'+fmt(other.count)+'件）。<br>記録は '+st.streak+' 連勝だったよ！'+(st.newRecord&&st.streak>0?'<br><span class="streak-banner sb'+sbTier(st.streak)+'">新記録達成！</span>':'');
+    $('msg').innerHTML='💥 ゲームオーバー…<br>正解は '+other.name+'（'+fmt(other.count)+'件）。<br>記録は <span class="streak-inline sb'+sbTier(st.streak)+'">'+st.streak+'連勝</span>だったよ！'+(st.newRecord&&st.streak>0?'<br><span class="streak-banner sb'+sbTier(st.streak)+'">新記録達成！</span>':'');
     st.streak=0; st.newRecord=false;
     $('retryBtn').classList.remove('hidden');
     $('rankArea').classList.remove('hidden');
