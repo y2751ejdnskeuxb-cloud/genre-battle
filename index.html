@@ -20,12 +20,14 @@ h1{font-size:clamp(24px,8vw,42px);white-space:nowrap;text-align:center;margin:10
 .grouplabel{color:#bbb;font-size:15px;font-weight:800;letter-spacing:.25em}
 .grouplabel.r18label{color:#e5488c}
 .titlebox{position:relative}
-.r18switch{position:absolute;right:0;bottom:-4px;display:flex;align-items:center;gap:5px;background:transparent;border:none;cursor:pointer;color:#998;font-size:11px;font-weight:700;padding:2px}
-.r18switch .swtrack{width:34px;height:19px;border-radius:999px;background:#3a2d5c;position:relative;transition:.2s;flex:none}
-.r18switch .swknob{position:absolute;top:2px;left:2px;width:15px;height:15px;border-radius:50%;background:#998;transition:.2s}
+.r18switch{position:absolute;right:0;bottom:-8px;display:flex;flex-direction:column;align-items:center;gap:3px;background:transparent;border:none;cursor:pointer;color:#998;font-size:12px;font-weight:700;padding:2px}
+.r18switch .swtrack{width:50px;height:20px;border-radius:999px;background:#3a2d5c;position:relative;transition:.2s;flex:none}
+.r18switch .swknob{position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#998;transition:.2s}
+.r18switch .swtext{position:absolute;top:50%;transform:translateY(-50%);right:7px;font-size:9px;font-weight:800;color:#bdb6d6;letter-spacing:.02em}
+.r18switch.on .swtext{right:auto;left:7px;color:#fff}
 .r18switch.on{color:#e5488c}
 .r18switch.on .swtrack{background:#e5488c}
-.r18switch.on .swknob{left:17px;background:#fff}
+.r18switch.on .swknob{left:32px;background:#fff}
 .r18group{display:flex;flex-direction:column;gap:12px;align-items:center;width:100%}
 .r18group.hidden{display:none}
 .mode{border:2px solid #5b4396;background:#241b3a;color:#fff;border-radius:999px;padding:9px 22px;font-size:15px;font-weight:800;cursor:pointer}
@@ -74,12 +76,13 @@ th,td{border-bottom:1px solid #3a2d5c;padding:2px 4px;text-align:left}
 td.num,th.num{text-align:right}
 a{color:#8fd3ff}
 .note{color:#998;font-size:12px;text-align:center;margin-top:18px;line-height:1.7}
+.datanote{color:#776;font-size:11px;text-align:center;margin-top:16px}
 </style></head><body><div class="wrap">
 <h1>どっちのジャンルが多い？</h1>
 <div id="titleScreen">
 <div class="titlebox">
 <div class="sub">ジャンル作品数当てゲーム<br>挑戦するモードを選んでね</div>
-<button class="r18switch" id="r18Toggle" aria-label="R18を表示する"><span>R18</span><span class="swtrack"><span class="swknob"></span></span></button>
+<button class="r18switch" id="r18Toggle" aria-label="R18を表示する"><span>R18</span><span class="swtrack"><span class="swtext">OFF</span><span class="swknob"></span></span></button>
 </div>
 <div class="modebar">
 <div class="grouplabel">全年齢向け</div>
@@ -93,6 +96,7 @@ a{color:#8fd3ff}
 <button class="mode r18btn" id="modeFanza">FANZA動画</button>
 </div>
 </div>
+<div class="datanote">※使用しているデータは2026-12-03 現在です。</div>
 </div>
 <div id="gameScreen" class="hidden">
 <div class="sub" id="sub"></div>
@@ -222,7 +226,7 @@ $('modeR18V').onclick=()=>setMode('r18v');
 $('modeFanza').onclick=()=>setMode('fanza');
 $('modeSteam').onclick=()=>setMode('steam');
 $('modeDmmb').onclick=()=>setMode('dmmb');
-$('r18Toggle').onclick=()=>{ const g=$('r18Group'); const show=g.classList.contains('hidden'); g.classList.toggle('hidden', !show); $('r18Toggle').classList.toggle('on', show); };
+$('r18Toggle').onclick=()=>{ const g=$('r18Group'); const show=g.classList.contains('hidden'); g.classList.toggle('hidden', !show); $('r18Toggle').classList.toggle('on', show); document.querySelector('#r18Toggle .swtext').textContent=show?'ON':'OFF'; };
 $('listBtn').onclick=()=>{
   const box=$('listBox');
   if(!box.classList.contains('hidden')){box.classList.add('hidden');$('listBtn').textContent='作品数のランキングを見る';return;}
