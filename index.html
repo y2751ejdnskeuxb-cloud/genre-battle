@@ -13,7 +13,7 @@
 <style>
 *{box-sizing:border-box} body{margin:0;font-family:sans-serif;background:#14101f;color:#fff}
 .wrap{max-width:860px;margin:0 auto;padding:20px 14px 40px}
-h1{font-size:26px;text-align:center;margin:10px 0 4px}
+h1{font-size:clamp(19px,6vw,30px);white-space:nowrap;text-align:center;margin:10px 0 4px}
 .sub{text-align:center;color:#cbb;font-size:13px;margin-bottom:12px;line-height:1.6}
 .modebar{display:flex;flex-direction:column;gap:12px;align-items:center;margin:22px 0 4px}
 .modebar .mode{width:min(320px,90%);padding:14px 22px;font-size:17px}
@@ -63,7 +63,7 @@ a{color:#8fd3ff}
 .note{color:#998;font-size:12px;text-align:center;margin-top:18px;line-height:1.7}
 </style></head><body><div class="wrap">
 <div id="titleScreen">
-<h1>🎮 どっちのジャンルが多い？</h1>
+<h1>どっちのジャンルが多い？</h1>
 <div class="titlebox">
 <div class="sub">ジャンル作品数当てゲーム<br>挑戦するモードを選んでね</div>
 <button class="r18switch" id="r18Toggle" aria-label="R18を表示する"><span>R18</span><span class="swtrack"><span class="swknob"></span></span></button>
