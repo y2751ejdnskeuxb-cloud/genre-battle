@@ -118,11 +118,14 @@ a{color:#8fd3ff}
 <div class="vsmid">VS</div>
 <button class="card" id="cardB"><div class="genre" id="nameB"></div><div class="count" id="countB"></div></button>
 </div>
+<button class="btn hidden" id="nextBtn">次のジャンル</button>
+<button class="btn hidden" id="retryBtn">もう一回挑戦する</button>
 <div class="msg" id="msg"></div>
-<button class="btn hidden" id="nextBtn">次の対決へ ▶</button>
-<button class="btn hidden" id="retryBtn">最初からやり直す 🔁</button>
 </div>
 <button class="btn sub2 small" id="backBtn">🏠 他のモードで遊ぶ</button>
+<div id="affiArea" style="text-align:center;margin-top:30px">
+<a id="affiLink" rel="noopener sponsored" href="https://dlaf.jp/home/dlaf/=/aid/AyoutaroEX/url/https%3A%2F%2Fwww.dlsite.com%2Fhome%2Franking%2Fmonth%2F%3Futm_medium%3Daffiliate%26utm_campaign%3Dbnlink%26utm_content%3Dbn_pc_468_60_dojin_01.jpg" target="_blank"><img id="affiImg" src="https://www.dlsite.com/img/male/dojin/bn_pc_468_60_dojin_01.jpg" alt="同人誌、同人ゲーム、同人ソフトのダウンロードショップ - DLsite" width="468" height="60" border="0" style="max-width:100%;height:auto" /></a>
+</div>
 <div class="note" id="poolNote" style="margin-top:14px"></div>
 <div class="note" id="srcNote" style="margin-top:2px"></div>
 <div id="rankArea" class="hidden">
@@ -205,8 +208,19 @@ function answer(idx){
   $('best').textContent=st.best;
   updBanner();
 }
+const AFFI_DEFAULT={href:'https://dlaf.jp/home/dlaf/=/aid/AyoutaroEX/url/https%3A%2F%2Fwww.dlsite.com%2Fhome%2Franking%2Fmonth%2F%3Futm_medium%3Daffiliate%26utm_campaign%3Dbnlink%26utm_content%3Dbn_pc_468_60_dojin_01.jpg', img:'https://www.dlsite.com/img/male/dojin/bn_pc_468_60_dojin_01.jpg', rel:'noopener sponsored'};
+const AFFI_BY_MODE={
+ safe:{href:'https://dlaf.jp/home/dlaf/=/aid/AyoutaroEX/url/https%3A%2F%2Fwww.dlsite.com%2Fhome%2Franking%2Fmonth%2F%3Futm_medium%3Daffiliate%26utm_campaign%3Dbnlink%26utm_content%3Dbn_pc_468_60_dojin_01.jpg', img:'https://www.dlsite.com/img/male/dojin/bn_pc_468_60_dojin_01.jpg', rel:'noopener sponsored'},
+ steam:{href:'https://dlaf.jp/home/dlaf/=/aid/AyoutaroEX/url/https%3A%2F%2Fwww.dlsite.com%2Fhome%2Franking%2Fmonth%2F%3Futm_medium%3Daffiliate%26utm_campaign%3Dbnlink%26utm_content%3Dbn_pc_468_60_dojin_01.jpg', img:'https://www.dlsite.com/img/male/dojin/bn_pc_468_60_dojin_01.jpg', rel:'noopener sponsored'},
+ dmmb:{href:'https://dlaf.jp/home/dlaf/=/aid/AyoutaroEX/url/https%3A%2F%2Fwww.dlsite.com%2Fhome%2Franking%2Fmonth%2F%3Futm_medium%3Daffiliate%26utm_campaign%3Dbnlink%26utm_content%3Dbn_pc_468_60_dojin_01.jpg', img:'https://www.dlsite.com/img/male/dojin/bn_pc_468_60_dojin_01.jpg', rel:'noopener sponsored'},
+ r18:{href:'https://dlaf.jp/maniax/dlaf/=/aid/AyoutaroEX/url/https%3A%2F%2Fwww.dlsite.com%2Fmaniax%2Franking%2Fmonth%2F%3Futm_medium%3Daffiliate%26utm_campaign%3Dbnlink%26utm_content%3Dbn_pc_468_60_dojin_01.jpg', img:'https://www.dlsite.com/img/male/dojin/bn_pc_468_60_dojin_01.jpg', rel:'noopener sponsored'},
+ r18v:{href:'https://dlaf.jp/maniax/dlaf/=/aid/AyoutaroEX/url/https%3A%2F%2Fwww.dlsite.com%2Fmaniax%2Franking%2Fmonth%2F%3Futm_medium%3Daffiliate%26utm_campaign%3Dbnlink%26utm_content%3Dbn_pc_468_60_dojin_01.jpg', img:'https://www.dlsite.com/img/male/dojin/bn_pc_468_60_dojin_01.jpg', rel:'noopener sponsored'},
+ fanza:{href:'https://dlaf.jp/maniax/dlaf/=/aid/AyoutaroEX/url/https%3A%2F%2Fwww.dlsite.com%2Fmaniax%2Franking%2Fmonth%2F%3Futm_medium%3Daffiliate%26utm_campaign%3Dbnlink%26utm_content%3Dbn_pc_468_60_dojin_01.jpg', img:'https://www.dlsite.com/img/male/dojin/bn_pc_468_60_dojin_01.jpg', rel:'noopener sponsored'}
+};
 function setMode(m){
   mode=m;
+  const af=AFFI_BY_MODE[m]||AFFI_DEFAULT;
+  $('affiLink').href=af.href; $('affiLink').setAttribute('rel', af.rel); $('affiImg').src=af.img;
   $('titleScreen').classList.add('hidden');
   $('gameScreen').classList.remove('hidden');
   $('modeSafe').classList.toggle('on', m==='safe');
